@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه لوازم جانبی موبایل | Mobile Accessories Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>موبایل‌اکسسوری</span>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="جستجو در محصولات..." id="searchInput">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a href="#" class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="#" class="user-btn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">خانه</a></li>
+                    <li><a href="#products">محصولات</a></li>
+                    <li><a href="#categories">دسته‌بندی‌ها</a></li>
+                    <li><a href="#offers">پیشنهادات ویژه</a></li>
+                    <li><a href="#contact">تماس با ما</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>بهترین لوازم جانبی موبایل</h1>
+                <p>کیفیت عالی، قیمت مناسب، ارسال سریع به سراسر ایران</p>
+                <a href="#products" class="btn-primary">مشاهده محصولات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">دسته‌بندی محصولات</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="case">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>قاب و کاور</h3>
+                    <p>انواع قاب محافظ</p>
+                </div>
+                <div class="category-card" data-category="charger">
+                    <i class="fas fa-bolt"></i>
+                    <h3>شارژر</h3>
+                    <p>شارژر دیواری و فندکی</p>
+                </div>
+                <div class="category-card" data-category="cable">
+                    <i class="fas fa-plug"></i>
+                    <h3>کابل شارژ</h3>
+                    <p>کابل‌های با کیفیت</p>
+                </div>
+                <div class="category-card" data-category="headphone">
+                    <i class="fas fa-headphones"></i>
+                    <h3>هدفون و هندزفری</h3>
+                    <p>صدای شفاف و باکیفیت</p>
+                </div>
+                <div class="category-card" data-category="powerbank">
+                    <i class="fas fa-battery-full"></i>
+                    <h3>پاوربانک</h3>
+                    <p>انرژی همیشه همراه</p>
+                </div>
+                <div class="category-card" data-category="holder">
+                    <i class="fas fa-car"></i>
+                    <h3>پایه نگهدارنده</h3>
+                    <p>نگهدارنده خودرو و رومیزی</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">محصولات</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">همه</button>
+                <button class="filter-btn" data-filter="case">قاب و کاور</button>
+                <button class="filter-btn" data-filter="charger">شارژر</button>
+                <button class="filter-btn" data-filter="cable">کابل شارژ</button>
+                <button class="filter-btn" data-filter="headphone">هدفون</button>
+                <button class="filter-btn" data-filter="powerbank">پاوربانک</button>
+                <button class="filter-btn" data-filter="holder">پایه نگهدارنده</button>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="offers" id="offers">
+        <div class="container">
+            <h2 class="section-title">پیشنهادات ویژه</h2>
+            <div class="offer-banner">
+                <div class="offer-content">
+                    <h3>تخفیف ۳۰٪ روی همه محصولات</h3>
+                    <p>فقط تا پایان هفته!</p>
+                    <a href="#products" class="btn-secondary">خرید کنید</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>سبد خرید</h3>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <p class="empty-cart">سبد خرید خالی است</p>
+                </div>
+                <div class="cart-total">
+                    <span>جمع کل:</span>
+                    <span id="cartTotal">0 تومان</span>
+                </div>
+                <button class="btn-primary checkout-btn">تکمیل خرید</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تماس با ما</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>تلفن تماس</h4>
+                        <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>ایمیل</h4>
+                        <p>info@mobileaccessory.ir</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>آدرس</h4>
+                        <p>تهران، خیابان جمهوری، پاساژ موبایل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>درباره ما</h4>
+                    <p>ما بهترین لوازم جانبی موبایل را با کیفیت عالی و قیمت مناسب ارائه می‌دهیم.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>لینک‌های مفید</h4>
+                    <ul>
+                        <li><a href="#home">خانه</a></li>
+                        <li><a href="#products">محصولات</a></li>
+                        <li><a href="#offers">پیشنهادات</a></li>
+                        <li><a href="#contact">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>شبکه‌های اجتماعی</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۳ فروشگاه موبایل‌اکسسوری. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
